@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recriando Wikipedia — Friends — Projeto Módulo 3</title>
+  <meta name="description" content="Exemplo acessível e semântico de um artigo estilo 'Wikipedia' com tema Friends." />
+
+  <!-- Fonte - opcional, troque se desejar -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f7f9fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #1f6feb; /* azul para links */
+      --accent-2: #d97706; /* laranja para destaques Friends */
+      --max: 1100px;
+      --glass: rgba(255,255,255,0.7);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 60%);
+      color:#0f172a;
+      line-height:1.45;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Skip link for screen reader & keyboard users */
+    .skip-link{
+      position: absolute;
+      left: -999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus{
+      left:1rem; top:1rem; width:auto; height:auto; background:#111; color:#fff; padding:0.5rem 0.75rem; border-radius:6px; z-index:9999;
+    }
+
+    .container{
+      width: calc(100% - 2rem);
+      max-width: var(--max);
+      margin: 2rem auto;
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:1.5rem;
+      align-items:start;
+    }
+
+    header.site-header{
+      margin:0 auto 1rem auto;
+      width: calc(100% - 2rem);
+      max-width: var(--max);
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .brand{
+      display:flex; gap:0.75rem; align-items:center;
+    }
+
+    .logo{
+      width:60px; height:60px; border-radius:8px; display:grid; place-items:center; font-weight:700; color:white; background:linear-gradient(45deg,#f97316,#f43f5e);
+    }
+    .title{font-size:1.15rem; font-weight:700}
+    .subtitle{font-size:0.9rem; color:var(--muted)}
+
+    nav.main-nav{display:flex; gap:0.5rem; align-items:center}
+    nav.main-nav a{color:var(--accent); text-decoration:none; font-weight:600}
+
+    /* Card / artigo principal */
+    article.card{
+      background:var(--card);
+      border-radius:12px; padding:1.25rem; box-shadow:0 6px 18px rgba(15,23,42,0.06);
+    }
+    article header{display:flex; align-items:flex-start; gap:1rem}
+    .article-title{font-size:1.4rem; margin:0}
+    .meta{color:var(--muted); font-size:0.9rem}
+
+    figure{margin:1rem 0}
+    figure img{width:100%; height:auto; border-radius:8px; display:block}
+    figcaption{font-size:0.85rem; color:var(--muted); margin-top:0.25rem}
+
+    .toc{
+      background:linear-gradient(180deg, rgba(245,245,255,0.6), rgba(255,255,255,0.85));
+      padding:0.75rem; border-radius:8px; border:1px solid rgba(15,23,42,0.04);
+      margin-bottom:1rem;
+    }
+    .toc h4{margin:0 0 0.5rem 0; font-size:0.95rem}
+    .toc ul{margin:0; padding-left:1rem}
+    .toc a{display:inline-block; padding:0.25rem 0; color:var(--accent); text-decoration:none}
+
+    /* Aside */
+    aside.card{
+      position:sticky; top:1.5rem; background:var(--card); padding:1rem; border-radius:12px; box-shadow:0 6px 18px rgba(15,23,42,0.04);
+    }
+    .search{display:flex; gap:0.5rem}
+    .search input{flex:1;padding:0.5rem;border-radius:8px;border:1px solid #e6eef8}
+    .search button{padding:0.5rem 0.75rem;border-radius:8px;border:1px solid #e6eef8;background:var(--accent);color:white;font-weight:600}
+
+    .list-compact{list-style:none;padding:0;margin:0}
+    .list-compact li{padding:0.4rem 0;border-bottom:1px dashed rgba(15,23,42,0.04)}
+
+    footer.site-footer{margin:2rem auto 3rem auto; max-width:var(--max); padding:1rem; color:var(--muted); display:flex; justify-content:space-between; gap:1rem}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .container{grid-template-columns:1fr;}
+      aside.card{position:static}
+    }
+
+    /* Focus visible styles for keyboard accessibility */
+    a:focus, button:focus, input:focus{outline:3px solid rgba(31,111,235,0.18); outline-offset:3px}
+
+    /* Small helpers */
+    .highlight{background:linear-gradient(90deg, rgba(249,115,22,0.12), rgba(99,102,241,0.06)); padding:0.15rem 0.35rem; border-radius:6px}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir para o conteúdo (Skip to content)</a>
+
+  <header class="site-header" role="banner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">FR</div>
+      <div>
+        <div class="title">Recriando Wikipedia — Friends</div>
+        <div class="subtitle">Exercício Módulo 3 — HTML, Semântica e Acessibilidade</div>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#main">Artigo</a>
+      <a href="#toc">Índice</a>
+      <a href="https://www.nvaccess.org/download/" target="_blank" rel="noopener">Baixar NVDA</a>
+      <a href="https://pt.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <main id="main" tabindex="-1">
+      <article class="card" aria-labelledby="article-title">
+        <header>
+          <div style="flex:1">
+            <h1 id="article-title" class="article-title">Friends — Episódios notáveis</h1>
+            <p class="meta">Última revisão: <time datetime="2025-11-12">12 de novembro de 2025</time> · Categoria: <span class="highlight">Série de TV</span></p>
+          </div>
+        </header>
+
+        <figure>
+          <img src="https://via.placeholder.com/1200x480?text=Friends+-+Recriando+Wikipedia" alt="Banner estilizado com os personagens de Friends (imagem de exemplo)." />
+          <figcaption>Imagem de destaque — substitua por uma imagem licenciada se for publicar.</figcaption>
+        </figure>
+
+        <section id="toc" class="toc" aria-labelledby="toc-title">
+          <h4 id="toc-title">Índice</h4>
+          <ul>
+            <li><a href="#sinopse">Sinopse</a></li>
+            <li><a href="#ep1">Episódio: The One Where Monica Gets a Roommate</a></li>
+            <li><a href="#ep2">Episódio: The One with the Prom Video</a></li>
+            <li><a href="#curiosidades">Curiosidades</a></li>
+            <li><a href="#referencias">Referências</a></li>
+          </ul>
+        </section>
+
+        <section id="sinopse" aria-labelledby="sinopse-title">
+          <h2 id="sinopse-title">Sinopse</h2>
+          <p>"Friends" é uma série de comédia americana que acompanha um grupo de seis amigos morando em Nova York. Nesta página fingimos a estrutura enciclopédica: primeiro um resumo, depois seções detalhadas, referências e links externos. O objetivo deste exercício é praticar semântica, contrastes, navegação por teclado e uso de aria-attributes.</p>
+        </section>
+
+        <section id="ep1" aria-labelledby="ep1-title">
+          <h2 id="ep1-title">The One Where Monica Gets a Roommate (Episódio piloto)</h2>
+          <p>Resumo do episódio piloto com pontos-chave, elenco, e por que é lembrado. Exemplo de parágrafo com <strong>ênfase</strong> e <em>itálico</em> onde necessário.</p>
+
+          <h3>Elenco</h3>
+          <ul>
+            <li>Jennifer Aniston — Rachel Green</li>
+            <li>Courteney Cox — Monica Geller</li>
+            <li>Lisa Kudrow — Phoebe Buffay</li>
+            <li>Matt LeBlanc — Joey Tribbiani</li>
+            <li>Matthew Perry — Chandler Bing</li>
+            <li>David Schwimmer — Ross Geller</li>
+          </ul>
+
+          <h3>Resumo do enredo</h3>
+          <p>Breve resumo com frases curtas para facilitar leitura por leitores de tela. <abbr title="National Television Awards">NTA</abbr> — exemplo de abreviação com explicação.</p>
+        </section>
+
+        <section id="ep2" aria-labelledby="ep2-title">
+          <h2 id="ep2-title">The One with the Prom Video</h2>
+          <p>Este episódio é lembrado pelo clímax emocional e pela famosa cena do vídeo do baile. Aqui mostramos como organizar sub-seções e tabelas acessíveis.</p>
+
+          <h3>Tabela de informações</h3>
+          <div style="overflow:auto">
+            <table role="table" style="border-collapse:collapse; width:100%;">
+              <caption style="text-align:left; font-weight:600; margin-bottom:0.5rem">Dados do episódio</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="text-align:left; padding:0.5rem; border-bottom:1px solid #eef2ff">Campo</th>
+                  <th scope="col" style="text-align:left; padding:0.5rem; border-bottom:1px solid #eef2ff">Valor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:0.5rem; border-bottom:1px dashed #f1f5f9">Temporada</td>
+                  <td style="padding:0.5rem; border-bottom:1px dashed #f1f5f9">2</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.5rem; border-bottom:1px dashed #f1f5f9">Episódio</td>
+                  <td style="padding:0.5rem; border-bottom:1px dashed #f1f5f9">14</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.5rem;">Duração</td>
+                  <td style="padding:0.5rem;">22 min</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="curiosidades" aria-labelledby="curiosidades-title">
+          <h2 id="curiosidades-title">Curiosidades</h2>
+          <ol>
+            <li>O título de muitos episódios começa com "The One..." como uma piada interna da equipe.</li>
+            <li>A cafeteria Central Perk não é uma loja real — foi construída no set.</li>
+            <li>O sofá laranja do piloto foi escolhido por ser visualmente atrativo em câmera.</li>
+          </ol>
+        </section>
+
+        <section id="referencias" aria-labelledby="referencias-title">
+          <h2 id="referencias-title">Referências</h2>
+          <p>Exemplo de seção de referências com links externos confiáveis. Sempre cite fontes quando recriar uma página estilo enciclopédia.</p>
+          <ul>
+            <li><a href="https://pt.wikipedia.org/wiki/Friends_(s%C3%A9rie)#Epis%C3%B3dios" target="_blank" rel="noopener">Página Friends — Wikipedia (pt)</a></li>
+            <li><a href="https://www.imdb.com/title/tt0108778/" target="_blank" rel="noopener">Friends — IMDb</a></li>
+          </ul>
+        </section>
+
+      </article>
+    </main>
+
+    <aside aria-label="Barra lateral" class="card">
+      <div style="margin-bottom:0.6rem; font-weight:700">Pesquisar nesta página</div>
+      <form class="search" role="search" onsubmit="return false;" aria-label="Pesquisar conteúdo da página">
+        <input id="search-input" type="search" placeholder="Pesquisar: ex. 'Prom Video'" aria-label="Campo de busca" />
+        <button id="search-btn" aria-label="Pesquisar">Ir</button>
+      </form>
+
+      <div style="margin-top:1rem">
+        <h4 style="margin:0 0 0.5rem 0">Artigos relacionados</h4>
+        <ul class="list-compact" id="related-list">
+          <li><a href="#sinopse">Sinopse Geral</a></li>
+          <li><a href="#ep1">Piloto</a></li>
+          <li><a href="#ep2">Prom Video</a></li>
+          <li><a href="#curiosidades">Curiosidades</a></li>
+        </ul>
+      </div>
+
+      <div style="margin-top:1rem; border-top:1px solid rgba(15,23,42,0.04); padding-top:0.75rem">
+        <h4 style="margin:0 0 0.25rem 0">Acessibilidade</h4>
+        <p style="margin:0; font-size:0.9rem; color:var(--muted)">Use o NVDA para testar navegação por leitores de tela. Links úteis abaixo.</p>
+        <ul style="margin-top:0.5rem; padding-left:1rem; color:var(--accent);">
+          <li><a href="https://www.nvaccess.org/" target="_blank" rel="noopener">NVDA</a></li>
+          <li><a href="https://www.w3.org/WAI/" target="_blank" rel="noopener">WAI — Acessibilidade</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div>Criado como exercício — Módulo 3 · Recriando Wikipedia</div>
+    <div>Licença: <span style="font-weight:600">Uso educativo</span></div>
+  </footer>
+
+  <script>
+    // Pequêna funcionalidade de pesquisa local (filtra trechos de texto)
+    (function(){
+      const input = document.getElementById('search-input');
+      const btn = document.getElementById('search-btn');
+
+      function highlight(text){
+        // Remove highlights antigos
+        document.querySelectorAll('mark.__hl__').forEach(m=>{
+          const parent = m.parentNode;
+          parent.replaceChild(document.createTextNode(m.textContent), m);
+          parent.normalize();
+        });
+        if(!text) return;
+        // Simples: procura e marca a primeira ocorrência no artigo
+        const article = document.querySelector('main article');
+        const re = new RegExp(text, 'i');
+        const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, null);
+        while(walker.nextNode()){
+          const node = walker.currentNode;
+          if(re.test(node.nodeValue)){
+            const span = document.createElement('mark');
+            span.className='__hl__';
+            const idx = node.nodeValue.search(re);
+            const matched = node.nodeValue.substr(idx, text.length);
+            const after = node.splitText(idx);
+            after.nodeValue = after.nodeValue.substr(text.length);
+            span.textContent = matched;
+            node.parentNode.insertBefore(span, after);
+            span.scrollIntoView({behavior:'smooth', block:'center'});
+            span.focus();
+            return;
+          }
+        }
+        alert('Nenhum resultado encontrado.');
+      }
+
+      btn.addEventListener('click', ()=> highlight(input.value.trim()));
+      input.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); highlight(input.value.trim()); }});
+    })();
+
+    // Pequena melhoria de teclado: usar tecla 't' para focar no título (exemplo educativo)
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 't' && (e.ctrlKey || e.altKey) === false){
+        const title = document.getElementById('article-title');
+        if(title){ title.tabIndex = -1; title.focus(); }
+      }
+    });
+  </script>
+</body>
+</html>
